@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DR 病变知识库问答系统</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div>
+        <h1>糖尿病视网膜病变 RAG 智能问答系统</h1>
+        <p>LangChain + DeepSeek RAG Knowledge QA</p>
+      </div>
+      <button id="logoutBtn" class="secondary hidden">退出登录</button>
+    </header>
+
+    <main>
+      <section id="loginCard" class="card login-card">
+        <h2>系统登录</h2>
+        <p class="muted">演示账号：admin / 123456</p>
+        <label>账号</label>
+        <input id="username" type="text" value="admin" placeholder="请输入账号" />
+        <label>密码</label>
+        <input id="password" type="password" value="123456" placeholder="请输入密码" />
+        <button id="loginBtn">登录</button>
+        <p id="loginMsg" class="msg"></p>
+      </section>
+
+      <section id="appArea" class="hidden grid">
+        <section class="card">
+          <h2>患者信息</h2>
+          <div class="form-grid">
+            <div>
+              <label>姓名</label>
+              <input id="patientName" value="张三" />
+            </div>
+            <div>
+              <label>性别</label>
+              <select id="patientGender">
+                <option>男</option>
+                <option>女</option>
+              </select>
+            </div>
+            <div>
+              <label>年龄</label>
+              <input id="patientAge" type="number" value="58" />
+            </div>
+            <div>
+              <label>检查编号</label>
+              <input id="examId" value="DR20260616001" />
+            </div>
+          </div>
+
+          <h2 class="mt">分割结果模拟</h2>
+          <p class="muted">这里用于模拟你原系统传入的分割结果，后续可以替换为真实模型输出。</p>
+          <div class="lesion-grid">
+            <label class="lesion red"><input type="checkbox" id="EX" checked /> EX 硬性渗出 / 红色</label>
+            <label class="lesion green"><input type="checkbox" id="HE" checked /> HE 出血 / 绿色</label>
+            <label class="lesion white"><input type="checkbox" id="MA" checked /> MA 微动脉瘤 / 白色</label>
+            <label class="lesion yellow"><input type="checkbox" id="SE" /> SE 软性渗出 / 黄色</label>
+          </div>
+
+          <div class="actions">
+            <button id="explainBtn">AI 解释分割结果</button>
+            <button id="reportBtn" class="secondary">生成报告文本</button>
+          </div>
+
+          <div class="legend-box">
+            <h3>颜色对应关系</h3>
+            <p><span class="dot red-dot"></span>EX 硬性渗出：红色</p>
+            <p><span class="dot green-dot"></span>HE 出血：绿色</p>
+            <p><span class="dot white-dot"></span>MA 微动脉瘤：白色</p>
+            <p><span class="dot yellow-dot"></span>SE 软性渗出：黄色</p>
+          </div>
+        </section>
+
+        <section class="card chat-card">
+          <h2>知识库问答</h2>
+          <div class="quick-questions">
+            <button class="quick">红色区域代表什么？</button>
+            <button class="quick">EX、HE、MA、SE 分别是什么意思？</button>
+            <button class="quick">微动脉瘤一般说明什么？</button>
+            <button class="quick">请解释当前分割结果。</button>
+          </div>
+          <div id="chatBox" class="chat-box">
+            <div class="bubble assistant">
+              你好，我可以回答糖尿病视网膜病变病灶、颜色标注、分割结果解释和报告生成相关问题。
+            </div>
+          </div>
+          <div class="chat-input">
+            <input id="questionInput" placeholder="请输入问题，例如：红色区域代表什么？" />
+            <button id="askBtn">发送</button>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
